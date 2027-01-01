@@ -76,17 +76,21 @@ def api_agendar():
         if txt("porte") not in ("P", "M", "G"):
             raise ValueError("Escolha o porte do pet.")
 
-        # 2) Idade: data exata OU estimativa em anos e meses
+        # 2) Idade: não sei, estimada ou data exata
         nascimento = anos = meses = None
         if txt("tipo_idade") == "exata":
             nasc = date.fromisoformat(txt("nascimento"))
             if nasc > date.today():
                 raise ValueError("A data de nascimento não pode ser no futuro.")
             nascimento = nasc.isoformat()
-        else:
+        elif txt("tipo_idade") == "estimada":
             anos, meses = int(txt("anos") or 0), int(txt("meses") or 0)
             if not (0 <= anos <= 40 and 0 <= meses <= 11):
                 raise ValueError("Confira a idade estimada.")
+            if anos == 0 and meses == 0:  # precisa preencher pelo menos um
+                raise ValueError("Informe a idade estimada em anos ou meses.")
+        elif txt("tipo_idade") != "nao_sei":  # "não sei" deixa os campos vazios
+            raise ValueError("Escolha uma opção de idade.")
 
         # 3) Transação: trava a escrita para duas pessoas não pegarem o mesmo horário
         con.execute("BEGIN IMMEDIATE")
