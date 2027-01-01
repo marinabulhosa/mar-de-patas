@@ -1,0 +1,90 @@
+/* Cores da marca */
+:root { --agua: #2ec4b6; --laranja: #ff8c32; --preto: color-mix(in oklch, var(--agua) 25%, black);
+  --branco: color-mix(in oklch, var(--agua) 2%, white); --fundo: color-mix(in oklch, var(--agua) 7%, white);
+  --linha: color-mix(in oklch, var(--agua) 30%, white); --borda: color-mix(in oklch, var(--agua) 55%, black);
+  /* mesma margem esquerda na barra, capa, seções e rodapé */
+  --margem: max(1.2rem, calc((100% - 1100px) / 2 + 1.2rem)); }
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Aparência geral da página */
+body { margin: 0; font-family: "Segoe UI", Verdana, sans-serif; line-height: 1.5; background: var(--fundo); color: var(--preto); }
+/* Garante que o atributo hidden funcione mesmo em elementos com display definido */
+[hidden] { display: none !important; }
+
+/* Barra fixa do topo */
+nav { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center;
+  padding: .6rem var(--margem); background: var(--branco); border-bottom: 4px solid var(--agua); }
+nav a { color: var(--preto); text-decoration: none; font-weight: 600; margin-left: 1rem; }
+nav .marca { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: 1.3rem; font-weight: 800; }
+nav .destaque, .botao { background: var(--laranja); padding: .55rem 1.2rem; border-radius: 8px; }
+
+/* Destaque principal */
+header { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 4rem var(--margem); background: var(--agua); }
+/* Título, texto e logo da capa */
+header h1 { margin: 0; max-width: 12ch; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; }
+header p { max-width: 45ch; font-size: 1.15rem; }
+header .horario { font-size: 1rem; font-weight: 600; margin-top: 1.5rem; }
+header img { width: min(300px, 30vw); height: auto; }
+.botao { display: inline-block; color: var(--preto); font-weight: 700; text-decoration: none; }
+
+/* Seções e tabela de preços */
+section, main { max-width: 1100px; margin: auto; padding: 3rem 1.2rem 0; scroll-margin-top: 80px; }
+h2 { font-size: 1.8rem; }
+.rolagem { overflow-x: auto; }
+/* Tabela de preços */
+table { width: 100%; border-collapse: collapse; background: var(--branco); }
+th { background: var(--preto); color: var(--branco); }
+th, td { padding: .7rem 1rem; text-align: left; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+
+/* Formulário em duas colunas */
+form { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; align-items: start; }
+fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0 0 1.5rem; padding: 1.2rem;
+  background: var(--branco); border: 1px solid var(--linha); border-top: 5px solid var(--agua); border-radius: 10px; }
+legend { font-weight: 800; font-size: 1.15rem; background: var(--branco); padding: 0 .5rem; }
+.largo { grid-column: 1 / -1; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+/* Rótulos e campos; o contorno laranja ajuda quem navega pelo teclado */
+label { display: block; font-weight: 600; font-size: .92rem; }
+input, select { display: block; width: 100%; margin-top: .3rem; padding: .7rem; font: inherit;
+  background: var(--branco); border: 1px solid var(--borda); border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+
+/* Cartão lateral com o valor */
+aside { position: sticky; top: 90px; background: var(--preto); color: var(--branco); padding: 1.5rem; border-radius: 12px; }
+aside h3 { margin-top: 0; }
+#valor { font-size: 1.2rem; font-weight: 700; color: var(--agua); }
+#aviso { font-weight: 600; color: var(--laranja); }
+
+/* Botões e janela de confirmação */
+button { width: 100%; margin-top: .6rem; padding: .9rem; font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--laranja); border: 2px solid var(--laranja); border-radius: 8px; }
+button.secundario { background: var(--branco); border-color: var(--preto); }
+dialog { width: 92%; max-width: 420px; border: 0; border-top: 8px solid var(--agua); border-radius: 12px; }
+dialog::backdrop { background: color-mix(in oklch, var(--preto) 70%, transparent); }
+#texto { white-space: pre-line; }
+
+footer { margin-top: 3rem; padding: 1.5rem var(--margem); background: var(--preto); color: var(--branco); }
+
+/* Celular: tudo em uma coluna */
+@media (max-width: 760px) {
+  header { flex-direction: column-reverse; align-items: flex-start; padding: 2rem 1.2rem; }
+  header img { width: 180px; }
+  form, fieldset { grid-template-columns: 1fr; }
+  aside { position: static; }
+  nav a[href="#servicos"] { display: none; }
+}
+
+/* 4. texto de botão sempre em uma linha */
+button, .botao, nav .destaque { white-space: nowrap; }
+/* 9. número do agendamento com zero cortado (Consolas garante o desenho) */
+#aviso { font-family: Consolas, "DejaVu Sans Mono", monospace; font-variant-numeric: slashed-zero; }
+/* 15. contorno de foco com bom contraste em fundo claro e escuro */
+:focus-visible { outline: 3px solid var(--preto); outline-offset: 2px; }
+aside :focus-visible, footer :focus-visible { outline-color: var(--branco); }
+/* 13. impede que os blocos forcem largura maior que a tela */
+fieldset { min-width: 0; }
+@media (max-width: 760px) { form, fieldset { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 500px) {
+  th, td { padding: .5rem .2rem; font-size: .8rem; white-space: normal; }
+  td:nth-child(n+3) { white-space: nowrap; }
+}
