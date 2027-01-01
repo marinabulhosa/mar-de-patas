@@ -92,14 +92,22 @@
           <label>Espécie <select name="especie"><option>Cachorro</option><option>Gato</option><option>Outro</option></select></label>
           <!-- as opções são preenchidas pelo script.js conforme a espécie -->
           <label>Raça (opcional) <select name="raca"></select></label>
-          <label>Idade
-            <select name="tipo_idade"><option value="exata">Sei a data de nascimento</option><option value="estimada">Idade estimada</option></select>
+                 <label>Idade
+            <select name="tipo_idade" required>
+              <option value="">Escolha</option>
+              <option value="nao_sei">Não sei a idade</option>
+              <option value="estimada">Sei uma idade estimada</option>
+              <option value="exata">Sei a data de nascimento correta</option>
+            </select>
           </label>
-          <label id="exata" class="largo">Nascimento <input type="date" name="nascimento" max="{{ hoje }}" required></label>
+          <!-- data exata: o pet informa a data e a idade é calculada sozinha -->
+          <div id="exata" class="largo dupla" hidden>
+            <label>Data de nascimento <input type="date" name="nascimento" max="{{ hoje }}"></label>
+            <label>Idade <input id="idade_calculada" readonly placeholder="Informe a data"></label>
+          </div>
           <div id="estimada" class="largo dupla" hidden>
             <label>Anos <input type="number" name="anos" min="0" max="40" value="0"></label>
-            <label>Meses <input type="number" name="meses" min="0" max="11" value="0"></label>
-          </div>
+            <label>Meses <input type="number" name="meses" min="0" max="11" value="0"></label>   </div>
         </fieldset>
       </div>
 
