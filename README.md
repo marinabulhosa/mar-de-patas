@@ -2,8 +2,7 @@
 
 Sistema web (projeto de portfólio, clínica fictícia) em que o dono escolhe o serviço, vê horários livres e o valor, preenche os dados e confirma.
 
-Acesse aqui: [https://mar-de-patas.onrender.com/] 
-(https://mar-de-patas.onrender.com/)
+**Acesse aqui:** https://mar-de-patas.onrender.com/
 
 ## Como rodar
 ```bash
