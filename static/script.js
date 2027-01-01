@@ -29,13 +29,30 @@ async function carregarHorarios() {
   horas.forEach(h => lista.add(new Option(h, h)));
 }
 
-// Alterna entre idade exata e estimada
+// Mostra os campos de acordo com a opção de idade escolhida
 function trocarIdade() {
-  const exata = campo("tipo_idade").value === "exata";
-  $("exata").hidden = !exata;
-  $("estimada").hidden = exata;
-  campo("nascimento").required = exata;
+  const tipo = campo("tipo_idade").value;
+  $("exata").hidden = tipo !== "exata";        // data + idade calculada
+  $("estimada").hidden = tipo !== "estimada";  // anos e meses
+  campo("nascimento").required = tipo === "exata";
+  calcularIdade();
 }
+
+// Calcula anos e meses completos a partir da data de nascimento
+function calcularIdade() {
+  const texto = campo("nascimento").value;
+  let resultado = "";
+  if (texto) {
+    const [ano, mes, dia] = texto.split("-").map(Number);
+    const hoje = new Date();
+    let meses = (hoje.getFullYear() - ano) * 12 + (hoje.getMonth() + 1 - mes);
+    if (hoje.getDate() < dia) meses--;         // o mês atual ainda não completou
+    if (meses >= 0) resultado = `${Math.floor(meses / 12)} ano(s) e ${meses % 12} mês(es)`;
+  }
+  $("idade_calculada").value = resultado;
+}
+campo("nascimento").addEventListener("input", calcularIdade);
+
 
 // Liga cada campo à função que reage à mudança dele
 campo("servico").addEventListener("change", () => { atualizarValor(); carregarHorarios(); });
